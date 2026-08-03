@@ -29,6 +29,12 @@ func setUpWorkspacesForTests() {
         for child in workspace.children {
             child.unbindFromParent()
         }
+        workspace.normalizationOverride = [:]
+    }
+    // The global (non-per-workspace) containers survive across tests. Drop windows leaked into
+    // them by previous tests, otherwise tests that walk these containers observe foreign state
+    for child in macosMinimizedWindowsContainer.children + macosPopupWindowsContainer.children {
+        child.unbindFromParent()
     }
     check(Workspace.get(byName: "setUpWorkspacesForTests").focusWorkspace())
     Workspace.garbageCollectUnusedWorkspaces()
